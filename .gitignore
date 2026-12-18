@@ -1,0 +1,39 @@
+# 本机环境和离线依赖
+.venv/
+venv/
+.wheelhouse/
+.env
+.env.*
+!.env.example
+
+# Python 和测试缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+
+# 本地实验数据及模型
+/data/
+/model/
+/models/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite*
+*.log
+
+# 编辑器与系统文件
+.idea/
+.vscode/*
+!.vscode/settings.json
+.DS_Store
+Thumbs.db
+desktop.ini

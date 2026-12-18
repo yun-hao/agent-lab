@@ -1,0 +1,16 @@
+{
+    "explorer.compactFolders": false,
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+    "terminal.integrated.profiles.windows": {
+        "Agent Lab PowerShell": {
+            "path": "powershell.exe",
+            "args": ["-NoExit", "-File", "${workspaceFolder}\\.venv\\Scripts\\Activate.ps1"]
+        }
+    },
+    "terminal.integrated.defaultProfile.windows": "Agent Lab PowerShell",
+    "python.testing.pytestEnabled": true,
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestArgs": ["tests"],
+    "files.exclude": { "**/.wheelhouse": true },
+    "files.watcherExclude": { "**/.wheelhouse/**": true }
+}
