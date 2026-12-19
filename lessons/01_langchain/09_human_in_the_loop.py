@@ -41,50 +41,24 @@ config = {"configurable": {"thread_id": "001"}}
 
 agent = create_agent(model=model, tools=tools, checkpointer=memory, middleware=[hitl])
 
-messages = [HumanMessage(content="先查询用户7的待办事项，再将写周报标记为已完成")]
+messages = [HumanMessage(content="先查询用户7的待办事项，然后同时把写周报改为done，把学习LangChain改为todo")]
 
 result = agent.invoke({"messages": messages}, config=config)
 
-# print(result)
-
-# for message in result["messages"] :
-#     message.pretty_print()
-
-# print(result["messages"][-1].content)
-
-# print(result.keys())
-# print(result.get("__interrupt__"))
-
-
-# result2 = agent.invoke(Command(resume={"decisions": [{"type": "approve"}]}),config=config)
-
-
-# if "__interrupt__" in result:
-#     decision = input("是否批准(y/n)")
-#     if decision == "y":
-#         action = "approve"
-#     elif decision == "n":
-#         action = "reject"
-#     else:
-#         raise ValueError("无效的审批选项")
-
-# result2 = agent.invoke(Command(resume={"decisions": [{"type": action}]}),config=config)
-
 while result.get("__interrupt__"):
-    decision = input("是否批准(y/n)：")
-
-    # 判断审批类型
-    if decision == "y":
-        action = "approve"
-    elif decision == "n":
-        action = "reject"
-    else:
-        raise ValueError("无效的审批选项")
-
-    result = agent.invoke(
-        Command(resume={"decisions": [{"type": action}]}),
-        config=config
-    )
+    action_requests = result["__interrupt__"][0].value["action_requests"]
+    decisions = []
+    for req in action_requests:
+        print(req["name"], req["args"])
+        decision = input("是否批准(y/n)：")
+        if decision == "y":
+            action = "approve"
+        elif decision == "n":
+            action = "reject"
+        else:
+            raise ValueError("无效的审批选项")
+        decisions.append({"type": action})
+    result = agent.invoke(Command(resume={"decisions": decisions}), config=config)
 
 # 打印最终自然语言回复
 print(result["messages"][-1].content)
