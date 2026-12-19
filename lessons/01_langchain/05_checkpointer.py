@@ -6,65 +6,30 @@ from langgraph.checkpoint.memory import InMemorySaver
 
 load_dotenv()
 
-model = ChatOpenAI(
-    model="gpt-6-luna",
-    reasoning_effort="none"
-)
+model = ChatOpenAI(model="gpt-6-luna", reasoning_effort="none")
 
 memory = InMemorySaver()
 
-agent = create_agent(
-    model=model,
-    tools=[],
-    checkpointer=memory
-)
+agent = create_agent(model=model, tools=[], checkpointer=memory)
 
-config = {
-    "configurable": {
-        "thread_id": "001"
-    }
-}
+config = {"configurable": {"thread_id": "001"}}
 
-config2 = {
-    "configurable": {
-        "thread_id": "002"
-    }
-}
+config2 = {"configurable": {"thread_id": "002"}}
 
 result1 = agent.invoke(
-    {
-        "messages": [
-            HumanMessage(content="我叫小明，今年25岁")
-        ]
-    },
-    config=config
+    {"messages": [HumanMessage(content="我叫小明，今年25岁")]}, config=config
 )
 
 result2 = agent.invoke(
-    {
-        "messages": [
-            HumanMessage(content="	我是一名Python后端工程师")
-        ]
-    },
-    config=config
+    {"messages": [HumanMessage(content="	我是一名Python后端工程师")]}, config=config
 )
 
 result3 = agent.invoke(
-    {
-        "messages": [
-            HumanMessage(content="我叫什么名字？")
-        ]
-    },
-    config=config2
+    {"messages": [HumanMessage(content="我叫什么名字？")]}, config=config2
 )
 
 result4 = agent.invoke(
-    {
-        "messages": [
-            HumanMessage(content="请介绍一下我的基本情况")
-        ]
-    },
-    config=config
+    {"messages": [HumanMessage(content="请介绍一下我的基本情况")]}, config=config
 )
 
 

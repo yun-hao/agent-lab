@@ -25,7 +25,7 @@ model = ChatOpenAI(model="gpt-6-luna", reasoning_effort="none")
 prompt_template = ChatPromptTemplate.from_messages(
     [("system", "你是待办解析助手。当前参考时间（东八区）是 {reference_time}。请从用户输入提取待办信息；若用户未明确提及截止时间，due_at 必须为 null，严禁猜测或编造。"), ("human", "{user_input}")]
 )
-structured_model = model.with_structured_output(ParsedTask,include_raw=True)
+structured_model = model.with_structured_output(ParsedTask, include_raw=True)
 
 user_inputs = ["明天下午三点前写完周报,优先级高", "写周报"]
 reference_time = "2026-12-19T10:00:00+08:00"
@@ -35,6 +35,16 @@ for text in user_inputs:
     )
 
     result = structured_model.invoke(prompt_values)
-    print(type(result))
-    print(result)
-    print(type(result.due_at))
+    raw = result["raw"]
+    parsed = result["parsed"]
+    parsing_error = result["parsing_error"]
+
+    print("result type:", type(result))
+    print("raw type:", type(raw))
+    print("parsed:", parsed)
+    print("parsing_error:", parsing_error)
+
+    if parsing_error is not None or parsed is None:
+        print("解析失败，跳过字段读取")
+    else:
+        print("due_at type:", type(parsed.due_at), "value:", parsed.due_at)
